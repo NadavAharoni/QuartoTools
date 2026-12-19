@@ -51,3 +51,9 @@ $presentation-heading-color: $ink;
 .reveal .c { color: $green; font-weight: 700; }
 .reveal .bad { color: #C62828; font-weight: 700; }
 .reveal .math.display { font-size: 130%; margin: 30px 0; }
+
+/* one step of the multiplication: the figure, the formula and the caption change together */
+.reveal .step { text-align: center; }
+.reveal .step p { margin: 0; }
+.reveal .step .math.display { margin: 14px 0 6px; }
+.reveal .step p:last-child { font-size: 36px; color: $muted; }

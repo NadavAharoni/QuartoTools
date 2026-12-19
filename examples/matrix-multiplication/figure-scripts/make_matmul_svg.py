@@ -5,11 +5,16 @@
 
 Runs from any folder. Writes:
   matmul-step-11.svg ... matmul-step-32.svg  one frame per cell of C = A x B
+  steps.md                                   the six steps of the deck: each frame, with the
+                                             arithmetic under it as a formula and a caption,
+                                             wrapped in one fragment so they change together
   shapes-AB.svg                              A (3x4) times B (4x2): defined
   shapes-BA.svg                              B (4x2) times A (3x4): not defined
 
 All six step frames share one layout, so when the deck stacks them the matrices
-stay put and only the highlight moves. The numbers in C are computed here, not typed.
+stay put and only the highlight moves. The arithmetic is not in the SVG: it is a
+LaTeX formula in steps.md, so it can be selected and is typeset like the rest of the
+deck. Its colors come from the same constants as the figure. The numbers in C are computed here, not typed.
 """
 from pathlib import Path
 
@@ -103,16 +108,30 @@ def step_frame(ci, cj):
             else:
                 out.append(number(x, y, '?', MUTED))
 
-    # the arithmetic: a-terms in orange, b-terms in blue, the result in green
-    terms = ' + '.join(f'<tspan fill="{ORANGE}">{A[ci][k]}</tspan>·<tspan fill="{BLUE}">{B[k][cj]}</tspan>'
-                       for k in range(4))
-    name = f'c{"₀₁₂₃"[ci + 1]}{"₀₁₂₃"[cj + 1]}'
-    out.append(f'<text x="840" y="565" font-size="58" text-anchor="middle" fill="{INK}" xml:space="preserve">'
-               f'{name} = {terms} = <tspan fill="{GREEN}" font-weight="700">{C[ci][cj]}</tspan></text>')
-    out.append(f'<text x="840" y="628" font-size="34" text-anchor="middle" fill="{MUTED}" xml:space="preserve">'
-               f'<tspan fill="{ORANGE}" font-weight="700">row {ci + 1} of A</tspan>   times   '
-               f'<tspan fill="{BLUE}" font-weight="700">column {cj + 1} of B</tspan></text>')
-    return svg(1680, 660, '\n'.join(out))
+    return svg(1680, 470, '\n'.join(out))
+
+
+def steps_markdown():
+    """The six steps as Markdown: frame, formula and caption in one fragment each."""
+    def tex(color, body):
+        # \color{#hex}{body}, with the braces around the body: that form works in MathJax 2 and later.
+        # {\color{#hex} body} does not work in MathJax 2, which Quarto's reveal.js output has loaded
+        # from a CDN (2.7.9 here, for Quarto 1.10). The version depends on Quarto and on the deck's
+        # html-math-method, so if a formula shows as red error text, check which MathJax the page loads.
+        return '\\color{%s}{%s}' % (color, body)
+
+    blocks = []
+    for i in range(3):
+        for j in range(2):
+            terms = ' + '.join(f'{tex(ORANGE, A[i][k])} \\cdot {tex(BLUE, B[k][j])}' for k in range(4))
+            fragment = 'fragment' if (i, j) == (2, 1) else 'fragment fade-in-then-out'   # the last one stays
+            blocks.append(
+                f'::: {{.step .{fragment.replace(" ", " .")}}}\n'
+                f'![](media/matmul-step-{i + 1}{j + 1}.svg)\n\n'
+                f'$$c_{{{i + 1}{j + 1}}} = {terms} = {tex(GREEN, "\\mathbf{" + str(C[i][j]) + "}")}$$\n\n'
+                f'[row {i + 1} of A]{{.a}} times [column {j + 1} of B]{{.b}}\n'
+                ':::\n')
+    return '\n'.join(blocks)
 
 
 def grid(x, y, rows, cols, u, fill, stroke):
@@ -170,6 +189,7 @@ def main():
     for i in range(3):
         for j in range(2):
             (MEDIA / f'matmul-step-{i + 1}{j + 1}.svg').write_text(step_frame(i, j), encoding='utf-8')
+    (MEDIA / 'steps.md').write_text(steps_markdown(), encoding='utf-8')
     (MEDIA / 'shapes-AB.svg').write_text(shapes((3, 4), (4, 2), 'A', 'B'), encoding='utf-8')
     (MEDIA / 'shapes-BA.svg').write_text(shapes((4, 2), (3, 4), 'B', 'A'), encoding='utf-8')
     print('C =', C)

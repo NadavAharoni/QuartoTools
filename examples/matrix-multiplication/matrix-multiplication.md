@@ -34,22 +34,12 @@ format:
 ## One cell at a time
 
 ::: {.r-stack}
-![](media/matmul-step-11.svg){.fragment .fade-in-then-out}
-
-![](media/matmul-step-12.svg){.fragment .fade-in-then-out}
-
-![](media/matmul-step-21.svg){.fragment .fade-in-then-out}
-
-![](media/matmul-step-22.svg){.fragment .fade-in-then-out}
-
-![](media/matmul-step-31.svg){.fragment .fade-in-then-out}
-
-![](media/matmul-step-32.svg){.fragment}
+{{< include media/steps.md >}}
 :::
 
 ::: {.notes}
 Click to step through the six cells of C. Each frame highlights the row of A, the column of B
-and the cell of C that they produce. The frames come from figure-scripts/make_matmul_svg.py.
+and the cell of C that they produce. The frames come from figure-scripts/make_matmul_svg.py, which also writes the formulas.
 :::
 
 ## The rule
