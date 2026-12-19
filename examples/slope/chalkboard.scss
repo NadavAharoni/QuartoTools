@@ -1,0 +1,53 @@
+/*-- scss:defaults --*/
+// "Chalkboard": a dark green-black board, chalk-white text, and chalk colors for the figures.
+$board: #1F2B28;
+$chalk: #F2F0E6;
+$dim: #8C9A94;
+$blue: #8EC9FF;
+$pink: #FF9AA2;
+$yellow: #F5D76E;
+$green: #9BE3A5;
+
+$body-bg: $board;
+$body-color: $chalk;
+$link-color: $blue;
+$font-family-sans-serif: Gisha, "Segoe UI", Arial, sans-serif;
+$presentation-font-size-root: 40px;
+$presentation-heading-font: Gisha, "Segoe UI", Arial, sans-serif;
+$presentation-heading-color: $chalk;
+
+/*-- scss:rules --*/
+.reveal .slides { text-align: right; }
+.reveal .slides > section {
+  box-sizing: border-box; height: 1080px; padding: 84px 120px 70px;
+  line-height: 1.4;
+}
+/* .rtl: reveal.js resets heading fonts in RTL decks with this same prefix */
+.reveal.rtl .slides > section > h2 {
+  display: inline-block; margin: 0 0 40px; padding-bottom: 6px;
+  font-family: $presentation-heading-font; font-size: 78px; font-weight: 700; line-height: 1.1;
+  color: $chalk; border-bottom: 5px dashed $yellow;
+}
+.reveal .slides > section p, .reveal .slides > section li { font-size: 48px; margin: 0 0 18px; }
+.reveal .slides > section img { max-width: none; max-height: none; }
+.reveal .r-stack img { width: 1680px; margin: 0; }
+.reveal .slide-number { direction: ltr; unicode-bidi: isolate; font-size: 28px; color: $dim; background: none; }
+
+/* cover */
+.reveal .cover { display: flex !important; flex-direction: column; justify-content: center; padding-right: 160px; }
+.reveal .cover h2 { font-size: 150px; border-bottom: 8px dashed $yellow; margin-bottom: 50px; }
+.reveal .cover p { font-size: 56px; color: $blue; }
+
+/* chalk colors for the words that match the figures */
+.reveal .y { color: $yellow; }
+.reveal .p { color: $pink; }
+.reveal .b { color: $blue; }
+.reveal .g { color: $green; }
+
+/* math: left to right, in chalk, a little larger */
+.reveal .math.display { font-size: 118%; direction: ltr; margin: 20px 0; }
+.reveal .math { color: $chalk; }
+
+.reveal .big { font-size: 64px; }
+
+.reveal .columns { align-items: center; }

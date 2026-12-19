@@ -9,6 +9,7 @@
 # sources here rather than output.
 !templates/*.docx
 !visual-editor-rtl/bidi-harness.html
+!templates/click-next.html
 
 # Rasters that scripts/rasterize_svg.py writes beside each SVG, named
 # figure.svg.png. Any other PNG, a screenshot for instance, is tracked.

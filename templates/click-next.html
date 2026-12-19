@@ -1,0 +1,13 @@
+<script>
+// Reveal.js: a left click anywhere on the slide does what the space bar does,
+// the next step (fragment) first, then the next slide.
+// Links, buttons, videos and text selection keep working as usual.
+// To turn this off in a deck, remove its `include-after-body: .../click-next.html` line.
+document.addEventListener("click", (e) => {
+  if (e.button !== 0 || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.target.closest("a[href], button, input, select, textarea, video, audio, iframe, .slide-menu-wrapper")) return;
+  if (String(window.getSelection())) return;
+  if (!window.Reveal || Reveal.isOverview() || Reveal.isPaused()) return;
+  Reveal.next();
+});
+</script>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="Gisha, Segoe UI, Arial, sans-serif">
+<line x1="90" y1="480" x2="846.0" y2="480" stroke="#F2F0E6" stroke-width="3"/>
+<line x1="90" y1="480" x2="90" y2="-24.0" stroke="#F2F0E6" stroke-width="3"/>
+<line x1="90" y1="360.0" x2="810" y2="0.0" stroke="#8EC9FF" stroke-width="7"/>
+<path d="M210,300.0 H690 V60.0" fill="none" stroke="#F5D76E" stroke-width="5" stroke-dasharray="14 9"/>
+<circle cx="210" cy="300.0" r="11" fill="#FF9AA2"/>
+<circle cx="690" cy="60.0" r="11" fill="#FF9AA2"/>
+<text x="450.0" y="356.0" font-size="40" font-weight="400" text-anchor="middle" fill="#F5D76E">Δx = 4</text>
+<text x="710" y="194.0" font-size="40" font-weight="400" text-anchor="start" fill="#F5D76E">Δy = 2</text>
+</svg>

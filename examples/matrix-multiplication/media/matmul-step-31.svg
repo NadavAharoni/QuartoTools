@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 660" width="1680" height="660" font-family="Segoe UI, Arial, sans-serif">
+<text x="490" y="62" font-size="36" font-weight="700" text-anchor="middle" fill="#9AA3B2">A  3×4</text>
+<text x="944" y="62" font-size="36" font-weight="700" text-anchor="middle" fill="#9AA3B2">B  4×2</text>
+<text x="1294" y="62" font-size="36" font-weight="700" text-anchor="middle" fill="#9AA3B2">C  3×2</text>
+<text x="769" y="284" font-size="60" text-anchor="middle" fill="#1B2A41">×</text>
+<text x="1119" y="284" font-size="60" text-anchor="middle" fill="#1B2A41">=</text>
+<rect x="264" y="315" width="452" height="74" rx="14" fill="#FFE0BF" stroke="#C2600A" stroke-width="3"/>
+<rect x="846" y="114" width="92" height="312" rx="14" fill="#CFE2FF" stroke="#1F63C6" stroke-width="3"/>
+<rect x="1196" y="315" width="92" height="74" rx="14" fill="#BFE8CC" stroke="#228B4E" stroke-width="3"/>
+<path d="M270,147 H256 V393 H270" fill="none" stroke="#1B2A41" stroke-width="5"/><path d="M710,147 H724 V393 H710" fill="none" stroke="#1B2A41" stroke-width="5"/>
+<path d="M828,106 H814 V434 H828" fill="none" stroke="#1B2A41" stroke-width="5"/><path d="M1060,106 H1074 V434 H1060" fill="none" stroke="#1B2A41" stroke-width="5"/>
+<path d="M1178,147 H1164 V393 H1178" fill="none" stroke="#1B2A41" stroke-width="5"/><path d="M1410,147 H1424 V393 H1410" fill="none" stroke="#1B2A41" stroke-width="5"/>
+<text x="334" y="203" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">1</text>
+<text x="438" y="203" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">2</text>
+<text x="542" y="203" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">0</text>
+<text x="646" y="203" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">1</text>
+<text x="334" y="285" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">3</text>
+<text x="438" y="285" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">1</text>
+<text x="542" y="285" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">2</text>
+<text x="646" y="285" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">0</text>
+<text x="334" y="367" font-size="44" font-weight="700" text-anchor="middle" fill="#C2600A">0</text>
+<text x="438" y="367" font-size="44" font-weight="700" text-anchor="middle" fill="#C2600A">4</text>
+<text x="542" y="367" font-size="44" font-weight="700" text-anchor="middle" fill="#C2600A">1</text>
+<text x="646" y="367" font-size="44" font-weight="700" text-anchor="middle" fill="#C2600A">2</text>
+<text x="892" y="162" font-size="44" font-weight="700" text-anchor="middle" fill="#1F63C6">2</text>
+<text x="996" y="162" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">1</text>
+<text x="892" y="244" font-size="44" font-weight="700" text-anchor="middle" fill="#1F63C6">0</text>
+<text x="996" y="244" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">3</text>
+<text x="892" y="326" font-size="44" font-weight="700" text-anchor="middle" fill="#1F63C6">1</text>
+<text x="996" y="326" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">0</text>
+<text x="892" y="408" font-size="44" font-weight="700" text-anchor="middle" fill="#1F63C6">4</text>
+<text x="996" y="408" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">2</text>
+<text x="1242" y="203" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">6</text>
+<text x="1346" y="203" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">9</text>
+<text x="1242" y="285" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">8</text>
+<text x="1346" y="285" font-size="44" font-weight="400" text-anchor="middle" fill="#1B2A41">6</text>
+<text x="1242" y="367" font-size="44" font-weight="700" text-anchor="middle" fill="#228B4E">9</text>
+<text x="1346" y="367" font-size="44" font-weight="400" text-anchor="middle" fill="#9AA3B2">?</text>
+<text x="840" y="565" font-size="58" text-anchor="middle" fill="#1B2A41" xml:space="preserve">c₃₁ = <tspan fill="#C2600A">0</tspan>·<tspan fill="#1F63C6">2</tspan> + <tspan fill="#C2600A">4</tspan>·<tspan fill="#1F63C6">0</tspan> + <tspan fill="#C2600A">1</tspan>·<tspan fill="#1F63C6">1</tspan> + <tspan fill="#C2600A">2</tspan>·<tspan fill="#1F63C6">4</tspan> = <tspan fill="#228B4E" font-weight="700">9</tspan></text>
+<text x="840" y="628" font-size="34" text-anchor="middle" fill="#9AA3B2" xml:space="preserve"><tspan fill="#C2600A" font-weight="700">row 3 of A</tspan>   times   <tspan fill="#1F63C6" font-weight="700">column 1 of B</tspan></text>
+</svg>

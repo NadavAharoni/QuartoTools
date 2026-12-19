@@ -1,0 +1,68 @@
+/*-- scss:defaults --*/
+// "Blue flow": shades of blue from navy to sky, soft gradients, and motion.
+$navy: #0B1F4B;
+$royal: #1E4FD8;
+$sky: #5BB4FF;
+$ice: #EAF4FF;
+$ink: #0B1F4B;
+$gold: #FFC83D;
+
+$body-bg: $ice;
+$body-color: $ink;
+$link-color: $royal;
+$font-family-sans-serif: Gisha, "Segoe UI", Arial, sans-serif;
+$presentation-font-size-root: 40px;
+$presentation-heading-font: Gisha, "Segoe UI", Arial, sans-serif;
+$presentation-heading-color: $navy;
+
+/*-- scss:rules --*/
+.reveal .slides { text-align: right; }
+.reveal .slides > section {
+  box-sizing: border-box; height: 1080px; padding: 90px 130px 70px; line-height: 1.4;
+}
+.reveal.rtl .slides > section > h2 {
+  margin: 0 0 30px; font-family: $presentation-heading-font; font-size: 84px; font-weight: 700;
+  line-height: 1.1; color: $navy; text-align: right;
+}
+.reveal .slides > section p { font-size: 52px; margin: 0 0 20px; }
+.reveal .slides > section li { font-size: 52px; margin-bottom: 18px; }
+.reveal .slides > section.dark, .reveal .slides > section.dark h2 { color: #fff; }
+.reveal.rtl .slides > section.dark > h2 { color: #fff; }
+
+/* cover */
+.reveal .cover { display: flex !important; flex-direction: column; justify-content: center; padding-right: 200px; }
+.reveal.rtl .slides > section.cover > h2 { font-size: 220px; color: #fff; margin: 0 0 20px; }
+.reveal .cover p { font-size: 64px; color: $sky; }
+.reveal .cover .small p { font-size: 40px; color: #fff; opacity: .7; }
+
+/* the half circle of seats; auto-animate moves each .seat from one slide to the next */
+.reveal .hemi { position: relative; margin: 0 auto; }
+.reveal .seat { position: absolute; border-radius: 50%; background: $royal; box-shadow: 0 2px 6px rgba(11, 31, 75, .25); }
+.reveal .seat.in { background: $royal; }
+.reveal .seat.out { background: #B7CDF4; box-shadow: none; }
+.reveal .hemi-num {
+  position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; direction: ltr;
+  font-weight: 700; line-height: 1; color: $navy;
+}
+
+/* a row of figures and a side-by-side layout */
+.reveal .stats { display: flex; gap: 40px; justify-content: center; margin-top: 30px; }
+.reveal .stat {
+  flex: 1; text-align: center; padding: 28px 20px; border-radius: 28px; background: #fff;
+  box-shadow: 0 10px 30px rgba(11, 31, 75, .14);
+}
+.reveal .stat strong { display: block; font-size: 100px; line-height: 1.1; color: $royal; direction: ltr; }
+.reveal .stat span { font-size: 40px; }
+
+.reveal .side { display: flex; align-items: center; gap: 60px; margin-top: 170px; }
+.reveal .side .text { flex: 1; }
+.reveal .side .text p { font-size: 56px; }
+
+.reveal .cards { display: flex; gap: 44px; margin-top: 200px; }
+.reveal .card {
+  flex: 1; padding: 60px 40px; border-radius: 32px; text-align: center; color: $navy;
+  background: linear-gradient(160deg, #fff, #CFE6FF); box-shadow: 0 16px 40px rgba(0, 0, 0, .3);
+}
+.reveal .card strong { display: block; font-size: 130px; line-height: 1; color: $royal; margin-bottom: 20px; }
+.reveal .card span { font-size: 56px; font-weight: 700; }
+.reveal .slide-number { display: none; }
