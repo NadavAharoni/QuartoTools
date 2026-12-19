@@ -81,6 +81,14 @@ color or a label changes in one place and the figure follows.
 - `templates/click-next.html` makes a click anywhere on a slide advance one step, which is not
   reveal.js's default. Include it with `include-after-body: <path>/templates/click-next.html`
   (the path is relative to the deck).
+- Math in slides is MathJax, and which version a deck gets depends on the Quarto version and the deck's
+  `html-math-method`. Quarto 1.10's reveal.js output loaded MathJax 2.7.9 from a CDN (so formulas need
+  internet access). If a formula shows as red error text, check which MathJax the page loads. For colored
+  parts of a formula, write `\color{#hex}{body}` with braces around the body: that works in MathJax 2 and
+  later, while `{\color{#hex} body}` and `\color[HTML]{...}` fail in MathJax 2.
+- Put a formula next to a figure rather than inside the SVG when it should be selectable or typeset like the
+  rest of the deck. To keep it in step with the figure, make figure and formula one fragment
+  (`examples/matrix-multiplication/`).
 - Speaker notes go in a `::: {.notes}` block.
 - For movement between slides use `auto-animate="true"` on consecutive slides. Elements with the same
   `data-id` move and recolor smoothly (`examples/knesset/`).
