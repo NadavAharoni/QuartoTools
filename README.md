@@ -5,7 +5,7 @@ collected from the trial that moved a set of research updates off Word. They are
 here rather than inside one document repository because none of them are specific to a
 document.
 
-Four separate things live here:
+Six separate things live here:
 
 | Folder | What it does |
 |---|---|
@@ -13,8 +13,14 @@ Four separate things live here:
 | `visual-editor-rtl/` | making the VS Code visual editor lay text out right to left |
 | `redline/` | word-level change reports for Markdown, readable by someone who never sees `git diff` |
 | `upstream/` | bug reports and a patch aimed at the Quarto and pandoc maintainers |
+| `examples/` | three finished slide decks (matrix multiplication, slope, the Knesset) to copy from; see [examples/README.md](examples/README.md) |
+| `setup/` | installing everything on a new Windows machine; start with [setup/setup.md](setup/setup.md) |
 
 Everything was tested on Windows with Quarto 1.10, pandoc 3.9 and Python 3.14.
+
+New here? Start with [setup/setup.md](setup/setup.md). To work with an AI assistant such as Claude Code,
+[AGENTS.md](AGENTS.md) holds the rules it should follow in this repository (`CLAUDE.md` points to it), and
+[prompts/README.md](prompts/README.md) has requests to paste in for figures, slides and decks.
 
 `hebrew-in-quarto.md` is the long form: what was measured, which Quarto and pandoc
 behaviours bite in Hebrew, and why each tool here exists. Read this file for how to use
