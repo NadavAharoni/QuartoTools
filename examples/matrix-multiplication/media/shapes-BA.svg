@@ -3,8 +3,8 @@
 <text x="544" y="351" font-size="46" font-family="Cambria Math, Cambria, STIX Two Math, Times New Roman, serif" text-anchor="middle" fill="#1B2A41"><tspan font-style="italic">B</tspan><tspan dx="4">:</tspan> <tspan fill="#1B2A41">4</tspan> × <tspan fill="#C62828">2</tspan></text>
 <rect x="716" y="82" width="248" height="186" rx="8" fill="#FFFFFF" stroke="#1B2A41" stroke-width="4"/><line x1="716" x2="964" y1="144" y2="144" stroke="#1B2A41" stroke-width="1.5" opacity=".45"/><line x1="716" x2="964" y1="206" y2="206" stroke="#1B2A41" stroke-width="1.5" opacity=".45"/><line y1="82" y2="268" x1="778" x2="778" stroke="#1B2A41" stroke-width="1.5" opacity=".45"/><line y1="82" y2="268" x1="840" x2="840" stroke="#1B2A41" stroke-width="1.5" opacity=".45"/><line y1="82" y2="268" x1="902" x2="902" stroke="#1B2A41" stroke-width="1.5" opacity=".45"/>
 <text x="840" y="320" font-size="46" font-family="Cambria Math, Cambria, STIX Two Math, Times New Roman, serif" text-anchor="middle" fill="#1B2A41"><tspan font-style="italic">A</tspan><tspan dx="4">:</tspan> <tspan fill="#C62828">3</tspan> × <tspan fill="#1B2A41">4</tspan></text>
-<text x="661" y="189" font-size="56" text-anchor="middle" fill="#1B2A41">×</text>
-<text x="1019" y="189" font-size="56" text-anchor="middle" fill="#1B2A41">=</text>
+<text x="661" y="189" font-size="56" font-family="Cambria Math, Cambria, STIX Two Math, Times New Roman, serif" text-anchor="middle" fill="#1B2A41">×</text>
+<text x="1019" y="189" font-size="56" font-family="Cambria Math, Cambria, STIX Two Math, Times New Roman, serif" text-anchor="middle" fill="#1B2A41">=</text>
 <rect x="1074" y="113" width="124" height="124" rx="8" fill="none" stroke="#C62828" stroke-width="4" stroke-dasharray="14 10"/>
 <text x="1136" y="197" font-size="66" text-anchor="middle" fill="#C62828">✗</text>
 <text x="1136" y="287" font-size="38" font-weight="700" text-anchor="middle" fill="#C62828">not defined</text>

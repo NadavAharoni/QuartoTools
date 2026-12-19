@@ -63,8 +63,8 @@ def brackets(x, y, w, h):
             f'<path d="M{b - 14},{y} H{b} V{y + h} H{b - 14}" fill="none" stroke="{INK}" stroke-width="5"/>')
 
 
-def number(x, y, text, fill=INK, weight='400', size=44):
-    return (f'<text x="{x}" y="{y + 15}" font-size="{size}" font-weight="{weight}" '
+def number(x, y, text, fill=INK, weight='400', size=50):
+    return (f'<text x="{x}" y="{y + 15}" font-size="{size}" {MATH_FONT} font-weight="{weight}" '
             f'text-anchor="middle" fill="{fill}">{text}</text>')
 
 
@@ -85,8 +85,8 @@ def step_frame(ci, cj):
                        (cx, cw, name_and_size('C', 3, 2))):
         out.append(f'<text x="{x + w // 2}" y="62" font-size="44" {MATH_FONT} '
                    f'text-anchor="middle" fill="{MUTED}">{text}</text>')
-    out.append(f'<text x="{ax + aw + gap // 2}" y="{mid + 14}" font-size="60" text-anchor="middle" fill="{INK}">×</text>')
-    out.append(f'<text x="{bx + bw + gap // 2}" y="{mid + 14}" font-size="60" text-anchor="middle" fill="{INK}">=</text>')
+    out.append(f'<text x="{ax + aw + gap // 2}" y="{mid + 14}" font-size="60" {MATH_FONT} text-anchor="middle" fill="{INK}">×</text>')
+    out.append(f'<text x="{bx + bw + gap // 2}" y="{mid + 14}" font-size="60" {MATH_FONT} text-anchor="middle" fill="{INK}">=</text>')
 
     # highlight bands, drawn first so the numbers sit on top
     out.append(f'<rect x="{ax + 8}" y="{ay + ci * CH + 4}" width="{aw - 16}" height="{CH - 8}" rx="14" '
@@ -182,8 +182,8 @@ def shapes(first, second, label1, label2):
     inner = ORANGE if ok else RED
     block(x1, r1, c1, '#FFFFFF', INK, label1, (r1, c1), (INK, inner))
     block(x2, r2, c2, '#FFFFFF', INK, label2, (r2, c2), (inner, INK))
-    out.append(f'<text x="{x1 + w1 + gap // 2}" y="{mid + 14}" font-size="56" text-anchor="middle" fill="{INK}">×</text>')
-    out.append(f'<text x="{x2 + w2 + gap // 2}" y="{mid + 14}" font-size="56" text-anchor="middle" fill="{INK}">=</text>')
+    out.append(f'<text x="{x1 + w1 + gap // 2}" y="{mid + 14}" font-size="56" {MATH_FONT} text-anchor="middle" fill="{INK}">×</text>')
+    out.append(f'<text x="{x2 + w2 + gap // 2}" y="{mid + 14}" font-size="56" {MATH_FONT} text-anchor="middle" fill="{INK}">=</text>')
     if ok:
         block(x3, r1, c2, GREEN_BG, GREEN, 'C', (r1, c2), (GREEN, GREEN))
     else:
