@@ -35,6 +35,17 @@ BLUE, BLUE_BG = '#1F63C6', '#CFE2FF'          # columns of B
 GREEN, GREEN_BG = '#228B4E', '#BFE8CC'        # cells of C
 RED = '#C62828'
 FONT = "font-family=\"Segoe UI, Arial, sans-serif\""
+# Matrix names and sizes are set the way a maths text sets them: a serif face, the name in italics.
+MATH_FONT = 'font-family="Cambria Math, Cambria, STIX Two Math, Times New Roman, serif"'
+
+
+def name_and_size(name, rows, cols, rows_fill=None, cols_fill=None):
+    """Markup for "A: 3 × 4" inside a <text>: italic name, a colon, the size in the given colors."""
+    r = f' fill="{rows_fill}"' if rows_fill else ''
+    c = f' fill="{cols_fill}"' if cols_fill else ''
+    # dx pushes the colon away from the italic letter, whose slant would otherwise touch it
+    return (f'<tspan font-style="italic">{name}</tspan><tspan dx="4">:</tspan> '
+            f'<tspan{r}>{rows}</tspan> × <tspan{c}>{cols}</tspan>')
 
 CW, CH = 104, 82          # cell width and height
 PAD = 26                  # space between a bracket and the numbers
@@ -70,8 +81,9 @@ def step_frame(ci, cj):
     out = []
 
     # labels
-    for x, w, text in ((ax, aw, 'A  3×4'), (bx, bw, 'B  4×2'), (cx, cw, 'C  3×2')):
-        out.append(f'<text x="{x + w // 2}" y="62" font-size="36" font-weight="700" '
+    for x, w, text in ((ax, aw, name_and_size('A', 3, 4)), (bx, bw, name_and_size('B', 4, 2)),
+                       (cx, cw, name_and_size('C', 3, 2))):
+        out.append(f'<text x="{x + w // 2}" y="62" font-size="44" {MATH_FONT} '
                    f'text-anchor="middle" fill="{MUTED}">{text}</text>')
     out.append(f'<text x="{ax + aw + gap // 2}" y="{mid + 14}" font-size="60" text-anchor="middle" fill="{INK}">×</text>')
     out.append(f'<text x="{bx + bw + gap // 2}" y="{mid + 14}" font-size="60" text-anchor="middle" fill="{INK}">=</text>')
@@ -163,9 +175,9 @@ def shapes(first, second, label1, label2):
     def block(x, rows, cols, fill, stroke, label, dims, dim_colors):
         top = mid - rows * u // 2
         out.append(grid(x, top, rows, cols, u, fill, stroke))
-        out.append(f'<text x="{x + cols * u // 2}" y="{mid + rows * u // 2 + 50}" font-size="38" font-weight="700" '
-                   f'text-anchor="middle" fill="{INK}">{label}  '
-                   f'<tspan fill="{dim_colors[0]}">{dims[0]}</tspan> × <tspan fill="{dim_colors[1]}">{dims[1]}</tspan></text>')
+        out.append(f'<text x="{x + cols * u // 2}" y="{mid + rows * u // 2 + 52}" font-size="46" {MATH_FONT} '
+                   f'text-anchor="middle" fill="{INK}">'
+                   f'{name_and_size(label, dims[0], dims[1], dim_colors[0], dim_colors[1])}</text>')
 
     inner = ORANGE if ok else RED
     block(x1, r1, c1, '#FFFFFF', INK, label1, (r1, c1), (INK, inner))
