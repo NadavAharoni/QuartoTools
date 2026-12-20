@@ -15,6 +15,8 @@ You already have Claude Code, so this covers the rest.
 
 ## Option A: one script (recommended)
 
+The script is a plain list of sections, one per tool. Each installs its tool with `winget` unless it is already there. If something fails, open [setup.ps1](setup.ps1) and paste just that section into PowerShell.
+
 1. Open **PowerShell** (Start menu, type "PowerShell").
 2. Run:
 
@@ -28,13 +30,11 @@ You already have Claude Code, so this covers the rest.
 4. **Close PowerShell and open a new one.** Installers change PATH, and only new windows see it.
 5. Check the [verification](#check-that-it-worked) section below.
 
-The script skips anything already installed, so running it twice is harmless. It also installs Pillow (a Python imaging package) and clones this repo to `C:\Users\<you>\dev\QuartoTools`.
-
-Add `-SkipVSCode` if you do not want VS Code.
+Do not want VS Code? Delete its section from `setup.ps1` before running it.
 
 ## Option B: by hand
 
-Download and run each installer with default options, except where noted.
+If `winget` does not work, download and run each installer with default options, except where noted.
 
 1. **Git for Windows**: <https://git-scm.com/download/win>
 2. **Python**: <https://www.python.org/downloads/windows/> (3.12 or newer). **Tick "Add python.exe to PATH"** on the first screen of the installer. This is the one step people miss.
@@ -81,6 +81,7 @@ In VS Code, open a terminal with ``Ctrl+` `` (the backtick key). It opens in you
 - **"quarto is not recognized"**: open a new window. Still failing: sign out of Windows and back in.
 - **The script is blocked**: use the `-ExecutionPolicy Bypass` form of the command exactly as written above.
 - **winget not found**: open the Microsoft Store, update "App Installer", then retry. Or use Option B.
+- **A tool is still missing**: run `winget list --id <id>` (for example `Posit.Quarto`) to see whether it was installed, and run its install line again if not.
 
 ## Where to start
 
